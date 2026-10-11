@@ -1,0 +1,233 @@
+{
+"Auto CAD Practice": {
+"Week 1": {
+"Lesson 1: Intro & Commands": [
+{
+"qE": "What does CAD fundamentally stand for?",
+"qK": "CAD는 기본적으로 무엇을 의미합니까?",
+"o": [
+"Computer Aided Drafting / Design",
+"Computer Automated Drawing",
+"Complex Architecture Design",
+"Computer Applied Drafting"
+],
+"a": 0,
+"eE": "CAD stands for Computer Aided Drafting or Computer Aided Design. Its most basic role is the definition of geometric shapes.",
+"eK": "Memory Aid: Think of CAD as your digital drafting board (Drafting) and virtual workshop (Design)."
+},
+{
+"qE": "In AutoCAD, what are the file formats for drawing files and template files?",
+"qK": "AutoCAD에서 도면 파일과 템플릿 파일의 형식은 무엇입니까?",
+"o": [
+"Drawing: .dwt | Template: .dwg",
+"Drawing: .dwg | Template: .dwt",
+"Drawing: .dxf | Template: .dwg",
+"Drawing: .cad | Template: .dwt"
+],
+"a": 1,
+"eE": "Drawing files are saved as .dwg files, and Template files are saved as .dwt files.",
+"eK": "Memory Aid: Think '.dwg' for 'Drawing' (the actual blueprint) and '.dwt' for 'Template'."
+},
+{
+"qE": "What is the command and shortcut to erase drawing elements?",
+"qK": "도면 요소를 지우는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Command: delete, Shortcut: D",
+"Command: remove, Shortcut: R",
+"Command: erase, Shortcut: E",
+"Command: trim, Shortcut: TR"
+],
+"a": 2,
+"eE": "The command to erase drawing elements is 'erase', and its shortcut key is 'E'.",
+"eK": "Memory Aid: 'E' for Erase – when you need to clear clutter, 'E' is your quick cleanup crew!"
+}
+],
+"Lesson 2: Drawing Methods": [
+{
+"qE": "Which coordinate system expresses a point at a fixed distance and angle from the previous point?",
+"qK": "이전 점에서 일정한 거리와 각도로 점을 표현하는 좌표계는 무엇입니까?",
+"o": [
+"Absolute coordinates (X,Y)",
+"Relative coordinates (@X,Y)",
+"Relative polar coordinates (@distance<angle)",
+"Spherical coordinates"
+],
+"a": 2,
+"eE": "Relative Polar Coordinates (format: @distance<angle) are essential for drawing lines when you know their length and direction relative to the last point drawn.",
+"eK": "Example: @50<90 means 'go 50 units straight up from where you just were'."
+}
+]
+},
+"Week 2": {
+"Lesson 1: Drawing Environment": [
+{
+"qE": "Which command sets the paper size or working area of your drawing?",
+"qK": "도면의 용지 크기나 작업 영역을 설정하는 명령어는 무엇입니까?",
+"o": [
+"Grid",
+"Snap",
+"Limits",
+"Ortho"
+],
+"a": 2,
+"eE": "The LIMITS command defines the rectangular working area of your drawing.",
+"eK": "Memory Aid: Limits act like a strict art teacher, making sure your drawing stays within boundaries."
+},
+{
+"qE": "Which key toggles Ortho mode, restricting cursor movement to horizontal and vertical directions?",
+"qK": "커서 이동을 수평/수직 방향으로만 제한하는 Ortho 모드의 단축키는 무엇입니까?",
+"o": [
+"F7",
+"F8",
+"F9",
+"F10"
+],
+"a": 1,
+"eE": "Ortho mode (F8 key) limits cursor movement to 0 and 90-degree angles.",
+"eK": "F7 is Grid, F9 is Snap, and F8 is your Ortho 'straight jacket' mode."
+}
+],
+"Lesson 2: Basic Modifications": [
+{
+"qE": "What command creates parallel copies of lines, arcs, or circles at a specified distance?",
+"qK": "일정한 간격으로 평행하게 도면 요소를 복사하는 명령어는 무엇입니까?",
+"o": [
+"Copy (CO)",
+"Mirror (MI)",
+"Offset (O)",
+"Array (AR)"
+],
+"a": 2,
+"eE": "OFFSET (shortcut O) creates parallel copies. It is perfect for creating concentric circles like an archery target.",
+"eK": "Unlike Copy which places things arbitrarily, Offset ensures perfectly parallel or concentric spacing."
+}
+]
+},
+"Week 3": {
+"Lesson 1: Text & Symbols": [
+{
+"qE": "To represent the Celsius degree symbol (℃), which control code do you enter in AutoCAD?",
+"qK": "특수 문자 입력에서 섭씨(℃)를 표현하려면 어떤 코드를 입력합니까?",
+"o": [
+"%%cC",
+"%%pC",
+"%%dC",
+"@degC"
+],
+"a": 2,
+"eE": "AutoCAD uses special control codes. '%%d' is the universal code for the degree symbol (°). Adding 'C' after it creates the Celsius symbol (°C).",
+"eK": "Memory Aid: %%d for Degree."
+}
+],
+"Lesson 2: Circles & Arcs": [
+{
+"qE": "Which circle option allows you to draw a circle tangent to two objects with a specific radius?",
+"qK": "2개의 객체에 접하고 지정된 반지름을 가진 원을 그리는 옵션은 무엇입니까?",
+"o": [
+"3P (3 Points)",
+"2P (2 Points)",
+"TTR (Tangent, Tangent, Radius)",
+"TTT (Tangent, Tangent, Tangent)"
+],
+"a": 2,
+"eE": "TTR stands for Tangent, Tangent, Radius. It draws a tangent circle by inputting a radius value, tangent to two drawing elements.",
+"eK": "Memory Aid: Touch Two Radius. Imagine drawing a ball that snuggles perfectly into a corner."
+}
+]
+},
+"Week 4": {
+"Lesson 1: Object Modification": [
+{
+"qE": "What is the command to obliquely cut the edges of drawing elements (beveled corner)?",
+"qK": "도면 요소의 모서리를 비스듬하게 깎는 명령어는 무엇입니까?",
+"o": [
+"Fillet (F)",
+"Chamfer (CHA)",
+"Trim (TR)",
+"Extend (EX)"
+],
+"a": 1,
+"eE": "CHAMFER (shortcut CHA) creates a beveled or angled corner where two lines or edges meet.",
+"eK": "Fillet rounds the edges, while Chamfer cuts them at an angle."
+}
+],
+"Lesson 2: Section Views": [
+{
+"qE": "A section view that represents the object cut in 1/2 is called what?",
+"qK": "물체를 1/2로 절단하여 표현하는 단면도를 무엇이라고 합니까?",
+"o": [
+"Half section view (반 단면도)",
+"Partial section view (부분 단면도)",
+"Full section view (전 단면도)",
+"Offset section view (계단 단면도)"
+],
+"a": 2,
+"eE": "A Full Section View is when the cutting plane slices completely through the entire object (1/2 cut). A Half Section view cuts out only 1/4 of the object.",
+"eK": "Full = 1/2 cut through. Half = 1/4 cut out."
+}
+]
+},
+"Week 6": {
+"Lesson 1: Core CAD Principles": [
+{
+"qE": "Does the 'Zoom' function change the actual size and dimensions of the object in CAD?",
+"qK": "CAD에서 'Zoom' 기능은 객체의 실제 크기나 치수를 변경합니까?",
+"o": [
+"Yes, it changes the true dimensions.",
+"No, it only magnifies or reduces the view.",
+"Only if Limits are turned off.",
+"Only in isometric projection."
+],
+"a": 1,
+"eE": "ZOOM is like looking through a camera lens – it magnifies or reduces your view of the drawing on the screen, but the objects themselves retain their original, real-world size.",
+"eK": "Zoom is a view control, not a size modifier. Use SCALE to change actual size."
+}
+],
+"Lesson 2: Dimensioning": [
+{
+"qE": "What is the command and shortcut to set the dimension style?",
+"qK": "치수 스타일을 설정하는 명령어와 단축키는 무엇입니까?",
+"o": [
+"dimscale (DS)",
+"dimlinear (DLI)",
+"dimstyle (D)",
+"dimedit (DED)"
+],
+"a": 2,
+"eE": "DIMSTYLE (shortcut D) is your 'dimension decorator'. It allows you to create, modify, and manage how your dimensions look.",
+"eK": "Consistency in dimensioning is crucial for clear drawings."
+}
+]
+},
+"Week 7": {
+"Lesson 1: Tolerances": [
+{
+"qE": "Which symbol is used in text stacking to create a tolerance format?",
+"qK": "문자 쌓기에서 공차 형식으로 변경하는 구분 기호는 무엇입니까?",
+"o": [
+"/ (Slash)",
+"^ (Caret)",
+"~ (Tilde)",
+"# (Hash)"
+],
+"a": 1,
+"eE": "The caret symbol (^) acts as a stacking separator for tolerances. If you type +0.1^-0.2, AutoCAD will stack them.",
+"eK": "Memory Aid: ^ looks like an up arrow or roof, indicating something stacked above something else."
+},
+{
+"qE": "What command creates geometric tolerance frames (Feature Control Frames)?",
+"qK": "기하 공차를 작성하는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Tolerance (TOL)",
+"Dimtol (DT)",
+"Geotol (GT)",
+"Feature (FE)"
+],
+"a": 0,
+"eE": "TOLERANCE (shortcut TOL) is the dedicated command for creating geometric tolerance frames, which specify how much a feature's form can deviate.",
+"eK": "Geometric tolerances are essential for manufacturing precision."
+}
+]
+}
+}
+}
