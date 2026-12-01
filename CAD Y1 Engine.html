@@ -1,93 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AutoCAD Practice Reviewer</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = { corePlugins: { preflight: false } };
-</script>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AutoCAD Practice Reviewer</title>
 
-  #autocad-quiz-app {
-    font-family: 'Inter', 'Noto Sans KR', sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
-    line-height: 1.5;
-    min-height: 540px;
-    border-radius: 16px;
-    overflow: hidden;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #autocad-quiz-app *, #autocad-quiz-app *::before, #autocad-quiz-app *::after {
-    box-sizing: border-box;
-  }
-  #autocad-quiz-app button {
-    font: inherit;
-    cursor: pointer;
-    border: 0;
-    background: transparent;
-  }
-  #autocad-quiz-app h1, #autocad-quiz-app h2, #autocad-quiz-app h3, #autocad-quiz-app h4, #autocad-quiz-app p {
-    margin: 0;
-  }
+  <!-- Disable Tailwind Preflight so embedding on GoDaddy never alters host site styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false }
+    };
+  </script>
 
-  #autocad-quiz-app .nav-btn { border: 1px solid #cbd5e1; background: #fff; color: #475569; transition: all 0.15s; }
-  #autocad-quiz-app .nav-btn:hover { background: #f1f5f9; }
-  #autocad-quiz-app .nav-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-  #autocad-quiz-app .nav-btn.active.finals-theme { background: #4f46e5; border-color: #4f46e5; }
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
-  #autocad-quiz-app .lesson-btn { border-bottom: 2px solid transparent; color: #64748b; transition: all 0.15s; }
-  #autocad-quiz-app .lesson-btn:hover { color: #1e293b; }
-  #autocad-quiz-app .lesson-btn.active { border-bottom-color: #2563eb; color: #2563eb; font-weight: 600; }
-  #autocad-quiz-app .lesson-btn.active.finals-theme { border-bottom-color: #4f46e5; color: #4f46e5; }
+    /* Main isolated app container */
+    #autocad-quiz-app {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      min-height: 540px;
+      border-radius: 16px;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  #autocad-quiz-app .option-btn {
-    border: 2px solid #e2e8f0;
-    background: #fff;
-    transition: all 0.18s ease;
-  }
-  #autocad-quiz-app .option-btn:not(:disabled):hover { border-color: #93c5fd; background: #eff6ff; }
-  #autocad-quiz-app .option-btn.correct-reveal { border-color: #22c55e; background: #f0fdf4; box-shadow: 0 0 0 1px #22c55e; }
-  #autocad-quiz-app .option-btn.selected-wrong { border-color: #ef4444; background: #fef2f2; }
-  #autocad-quiz-app .option-btn:disabled { cursor: default; }
+    /*
+     * Zero-specificity scoped resets via :where()
+     * - Prevents leaking styles outside #autocad-quiz-app
+     * - Restores border-style: solid & clean button/heading defaults under preflight: false
+     * - Allows Tailwind utility classes (bg-blue-600, px-6, mb-4, etc.) to win cleanly
+     */
+    :where(#autocad-quiz-app) *,
+    :where(#autocad-quiz-app) *::before,
+    :where(#autocad-quiz-app) *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: #e2e8f0;
+    }
 
-  #autocad-quiz-app .mode-card {
-    border: 2px solid #e2e8f0;
-    background: #fff;
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-  }
-  #autocad-quiz-app .mode-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.12); }
+    :where(#autocad-quiz-app) button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background-color: transparent;
+      padding: 0;
+      margin: 0;
+    }
 
-  #autocad-quiz-app .fade-in { animation: acFadeIn 0.25s ease-out; }
-  @keyframes acFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    :where(#autocad-quiz-app) h1,
+    :where(#autocad-quiz-app) h2,
+    :where(#autocad-quiz-app) h3,
+    :where(#autocad-quiz-app) h4,
+    :where(#autocad-quiz-app) p {
+      margin: 0;
+    }
 
-  #autocad-quiz-app .hide-scrollbar::-webkit-scrollbar { display: none; }
-  #autocad-quiz-app .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :where(#autocad-quiz-app) svg {
+      display: block;
+    }
 
-  #autocad-quiz-app .loader {
-    border: 3px solid #e2e8f0;
-    border-top-color: #2563eb;
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    animation: acSpin 0.8s linear infinite;
-  }
-  @keyframes acSpin { to { transform: rotate(360deg); } }
-</style>
+    /* Week navigation pills */
+    #autocad-quiz-app .nav-btn {
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #475569;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    #autocad-quiz-app .nav-btn:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    #autocad-quiz-app .nav-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    #autocad-quiz-app .nav-btn.active.finals-theme {
+      background-color: #4f46e5;
+      border-color: #4f46e5;
+    }
+
+    /* Lesson navigation tabs */
+    #autocad-quiz-app .lesson-btn {
+      border-bottom: 2px solid transparent;
+      color: #64748b;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    #autocad-quiz-app .lesson-btn:hover {
+      color: #0f172a;
+    }
+    #autocad-quiz-app .lesson-btn.active {
+      border-bottom-color: #2563eb;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    #autocad-quiz-app .lesson-btn.active.finals-theme {
+      border-bottom-color: #4f46e5;
+      color: #4f46e5;
+    }
+
+    /* Answer option buttons */
+    #autocad-quiz-app .option-btn {
+      border: 2px solid #e2e8f0;
+      background-color: #ffffff;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+    }
+    #autocad-quiz-app .option-btn:not(:disabled):hover {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+    #autocad-quiz-app .option-btn.finals-opt:not(:disabled):hover {
+      border-color: #a5b4fc;
+      background-color: #eef2ff;
+    }
+    #autocad-quiz-app .option-btn.correct-reveal {
+      border-color: #22c55e;
+      background-color: #f0fdf4;
+      box-shadow: 0 0 0 1px #22c55e;
+    }
+    #autocad-quiz-app .option-btn.selected-wrong {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+    }
+    #autocad-quiz-app .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Landing page mode cards */
+    #autocad-quiz-app .mode-card {
+      border: 2px solid #e2e8f0;
+      background-color: #ffffff;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #autocad-quiz-app .mode-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Subtle animations & scrollbar hiding */
+    #autocad-quiz-app .fade-in {
+      animation: acFadeIn 0.25s ease-out;
+    }
+    @keyframes acFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #autocad-quiz-app .hide-scrollbar::-webkit-scrollbar { display: none; }
+    #autocad-quiz-app .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Loading spinner */
+    #autocad-quiz-app .loader {
+      border: 3px solid #e2e8f0;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: acSpin 0.8s linear infinite;
+    }
+    #autocad-quiz-app .loader.finals-loader {
+      border-top-color: #4f46e5;
+    }
+    @keyframes acSpin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
 <div id="autocad-quiz-app" class="flex flex-col border border-slate-200">
 
-  <!-- TOP HEADER (Visible inside Quiz / Results / Error) -->
+  <!-- TOP NAVIGATION HEADER (Shown during Quiz & Results views) -->
   <header id="quiz-header" class="hidden bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-4xl mx-auto px-4 py-3">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2 min-w-0">
-          <svg class="w-5 h-5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          <svg id="header-icon" class="w-5 h-5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
           </svg>
           <span class="font-bold text-slate-800 text-base sm:text-lg truncate">AutoCAD Practice</span>
           <span id="mode-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0"></span>
@@ -96,14 +193,20 @@
           Switch Mode
         </button>
       </div>
-      <div id="week-nav" class="flex overflow-x-auto hide-scrollbar gap-2 pb-2"></div>
+      <!-- Compact wrap-friendly W1, W2, W3... pills so all weeks are immediately visible -->
+      <div id="week-nav" class="flex flex-wrap gap-1.5 sm:gap-2 pb-2.5"></div>
+      <!-- Full active week title displayed cleanly below the compact week buttons -->
+      <div id="active-week-banner" class="flex items-center gap-2 py-2 border-t border-slate-100">
+        <span id="active-week-code" class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md shrink-0"></span>
+        <span id="active-week-title" class="text-xs sm:text-sm font-bold text-slate-800 leading-snug"></span>
+      </div>
       <div id="lesson-nav" class="flex overflow-x-auto hide-scrollbar gap-4 border-t border-slate-100 pt-1"></div>
     </div>
   </header>
 
   <main class="flex-grow max-w-4xl mx-auto w-full px-3 sm:px-5 py-5 sm:py-8">
 
-    <!-- LANDING VIEW -->
+    <!-- 1. LANDING VIEW (Mode Selection) -->
     <section id="landing-view" class="fade-in py-2 sm:py-6">
       <div class="text-center mb-6 sm:mb-8">
         <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-3">
@@ -111,57 +214,68 @@
         </span>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">AutoCAD Practice Reviewer</h1>
         <p class="text-sm sm:text-base text-slate-500 max-w-lg mx-auto">
-          Select an exam period below to load your weekly practice questions and instant bilingual explanations.
+          Choose an exam mode below to review weekly practice questions with instant bilingual explanations and memory hooks.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <!-- Midterms Card -->
         <button data-mode="midterms" class="mode-card text-left rounded-2xl p-5 sm:p-6 hover:border-blue-500 flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">M</span>
-              <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Weeks 1–8</span>
+              <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg">M</span>
+              <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Weeks 1–6</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Midterms Mode</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Foundational 2D drafting commands, coordinates, layers, and midterm review sets.</p>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1.5">Midterms Mode</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              CAD fundamentals, coordinates, layers, text/circles, section basics, arrays, and core dimensioning.
+            </p>
           </div>
           <span class="text-sm font-semibold text-blue-600 inline-flex items-center gap-1">Start Midterms &rarr;</span>
         </button>
 
+        <!-- Finals Card -->
         <button data-mode="finals" class="mode-card text-left rounded-2xl p-5 sm:p-6 hover:border-indigo-500 flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">F</span>
-              <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Finals Pool</span>
+              <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-lg">F</span>
+              <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Weeks 9–15</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Finals Mode</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Second-half CAD topics, advanced drafting workflows, and finals exam prep.</p>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1.5">Finals Mode</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              Line properties, TTT/arcs, stepped sections, layer states, DIMBASE/DIMEDIT, tolerances (DIMTOL/TOL), and Week 15 review.
+            </p>
           </div>
           <span class="text-sm font-semibold text-indigo-600 inline-flex items-center gap-1">Start Finals &rarr;</span>
         </button>
       </div>
     </section>
 
-    <!-- LOADING VIEW -->
+    <!-- 2. LOADING VIEW -->
     <section id="loading-view" class="hidden flex flex-col items-center justify-center py-20">
-      <div class="loader mb-4"></div>
+      <div id="loading-spinner" class="loader mb-4"></div>
       <p id="loading-text" class="text-sm font-medium text-slate-500">Fetching latest quiz data...</p>
     </section>
 
-    <!-- ERROR VIEW -->
+    <!-- 3. ERROR VIEW -->
     <section id="error-view" class="hidden bg-red-50 border border-red-200 rounded-2xl p-6 text-center max-w-lg mx-auto">
       <svg class="w-11 h-11 text-red-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       <h2 class="text-lg font-bold text-slate-800 mb-2">Unable to Load Quiz Data</h2>
       <p id="error-msg" class="text-slate-600 mb-5 text-xs sm:text-sm font-mono break-words"></p>
       <div class="flex flex-col sm:flex-row justify-center gap-2.5">
-        <button id="retry-btn" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 px-5 rounded-xl text-sm">Retry</button>
-        <button id="error-home-btn" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-5 rounded-xl text-sm">Back to Modes</button>
+        <button id="retry-btn" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 px-5 rounded-xl text-sm transition-colors">
+          Retry
+        </button>
+        <button id="error-home-btn" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-5 rounded-xl text-sm transition-colors">
+          Back to Modes
+        </button>
       </div>
     </section>
 
-    <!-- QUIZ VIEW -->
+    <!-- 4. QUIZ VIEW -->
     <section id="quiz-view" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-8 fade-in">
       <div class="flex flex-wrap justify-between items-center gap-2 mb-4 sm:mb-5">
         <span id="quiz-title" class="font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full text-xs sm:text-sm"></span>
@@ -170,25 +284,35 @@
         </span>
       </div>
 
-      <div class="w-full bg-slate-100 rounded-full h-2 mb-6">
+      <!-- Progress bar -->
+      <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden">
         <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
+      <!-- Bilingual question prompt -->
       <div class="mb-6">
         <h2 id="q-en" class="text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 leading-snug"></h2>
         <p id="q-ko" class="text-xs sm:text-sm text-slate-500 leading-relaxed"></p>
       </div>
 
+      <!-- Multiple-choice options -->
       <div id="options-list" class="space-y-2.5 sm:space-y-3 mb-6"></div>
 
+      <!-- Instant feedback & Memory Hook box -->
       <div id="feedback-box" class="hidden fade-in rounded-xl p-4 sm:p-5 mb-6">
         <div class="flex items-start gap-2.5 sm:gap-3">
           <div id="fb-icon" class="mt-0.5 shrink-0"></div>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-grow">
             <h4 id="fb-title" class="font-bold mb-1 text-sm sm:text-base"></h4>
             <p id="fb-en" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
-            <p id="fb-ko" class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed"></p>
-            <p id="fb-hook" class="hidden text-xs sm:text-sm font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2.5"></p>
+            <p id="fb-ko" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+            <div id="fb-hook" class="hidden mt-3 text-xs sm:text-sm font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 flex items-start gap-2">
+              <svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+              <span id="fb-hook-text"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -200,24 +324,32 @@
       </div>
     </section>
 
-    <!-- RESULTS VIEW -->
+    <!-- 5. RESULTS VIEW -->
     <section id="results-view" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center fade-in">
       <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
       </div>
       <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-1.5">Section Completed!</h2>
       <p class="text-sm text-slate-600 mb-5">Finished <span id="res-title" class="font-semibold text-slate-800"></span>.</p>
-      <div class="bg-slate-50 border border-slate-100 rounded-xl px-8 py-4 mb-6 inline-block">
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl px-8 py-4 mb-3 inline-block">
         <p class="text-xs text-slate-500 mb-1">Your Score</p>
-        <p class="text-3xl sm:text-4xl font-extrabold text-blue-600">
+        <p id="res-score-wrap" class="text-3xl sm:text-4xl font-extrabold text-blue-600">
           <span id="res-score">0</span> / <span id="res-total">0</span>
         </p>
       </div>
+      <p id="res-remark" class="text-xs sm:text-sm font-medium text-slate-500 mb-6"></p>
+
       <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <button id="restart-btn" class="w-full sm:w-auto bg-white border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold py-2.5 px-6 rounded-xl text-sm sm:text-base">Try Again</button>
-        <button id="next-sec-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm text-sm sm:text-base">Next Lesson</button>
+        <button id="restart-btn" class="w-full sm:w-auto bg-white border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold py-2.5 px-6 rounded-xl text-sm sm:text-base transition-colors">
+          Try Again
+        </button>
+        <button id="next-sec-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm text-sm sm:text-base transition-colors">
+          Next Lesson
+        </button>
       </div>
     </section>
 
@@ -231,7 +363,7 @@
 <script>
 (() => {
   // ==========================================================
-  // MODE CONFIGURATION — UPDATE FINALS URL WHEN JSON IS READY
+  // LIVE GITHUB DATA SOURCES (Midterms + Finals)
   // ==========================================================
   const MODES = {
     midterms: {
@@ -244,7 +376,6 @@
       label: "Finals Mode",
       badge: "Finals",
       isFinals: true,
-      // TODO: Replace with your live Finals JSON raw URL once uploaded
       url: "https://raw.githubusercontent.com/yjmechray/AutoCAD/refs/heads/main/AutoCAD_Finals.json"
     }
   };
@@ -253,6 +384,7 @@
   if (!root) return;
   const $ = (sel) => root.querySelector(sel);
 
+  // View containers
   const views = {
     landing: $("#landing-view"),
     loading: $("#loading-view"),
@@ -261,64 +393,101 @@
     results: $("#results-view")
   };
 
+  // Cached DOM references
   const els = {
-    header:    $("#quiz-header"),
-    modeBadge: $("#mode-badge"),
-    weekNav:   $("#week-nav"),
-    lessonNav: $("#lesson-nav"),
-    loadTxt:   $("#loading-text"),
-    errMsg:    $("#error-msg"),
-    qTitle:    $("#quiz-title"),
-    qCur:      $("#q-current"),
-    qTot:      $("#q-total"),
-    progBar:   $("#progress-bar"),
-    qEn:       $("#q-en"),
-    qKo:       $("#q-ko"),
-    opts:      $("#options-list"),
-    fbBox:     $("#feedback-box"),
-    fbIcon:    $("#fb-icon"),
-    fbTitle:   $("#fb-title"),
-    fbEn:      $("#fb-en"),
-    fbKo:      $("#fb-ko"),
-    fbHook:    $("#fb-hook"),
-    nextBtn:   $("#next-btn"),
-    resTitle:  $("#res-title"),
-    resScore:  $("#res-score"),
-    resTot:    $("#res-total"),
-    nextSec:   $("#next-sec-btn")
+    header:     $("#quiz-header"),
+    headerIcon: $("#header-icon"),
+    modeBadge:  $("#mode-badge"),
+    weekNav:    $("#week-nav"),
+    weekCode:   $("#active-week-code"),
+    weekTitle:  $("#active-week-title"),
+    lessonNav:  $("#lesson-nav"),
+    spinner:    $("#loading-spinner"),
+    loadTxt:    $("#loading-text"),
+    errMsg:     $("#error-msg"),
+    qTitle:     $("#quiz-title"),
+    qCur:       $("#q-current"),
+    qTot:       $("#q-total"),
+    progBar:    $("#progress-bar"),
+    qEn:        $("#q-en"),
+    qKo:        $("#q-ko"),
+    opts:       $("#options-list"),
+    fbBox:      $("#feedback-box"),
+    fbIcon:     $("#fb-icon"),
+    fbTitle:    $("#fb-title"),
+    fbEn:       $("#fb-en"),
+    fbKo:       $("#fb-ko"),
+    fbHook:     $("#fb-hook"),
+    fbHookTxt:  $("#fb-hook-text"),
+    nextBtn:    $("#next-btn"),
+    resTitle:   $("#res-title"),
+    resScoreW:  $("#res-score-wrap"),
+    resScore:   $("#res-score"),
+    resTot:     $("#res-total"),
+    resRemark:  $("#res-remark"),
+    nextSec:    $("#next-sec-btn")
   };
 
   const ICON_OK = `<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
   const ICON_NO = `<svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
 
-  let state = { modeKey: null, data: {}, week: null, lesson: null, list: [], idx: 0, score: 0, answered: false, token: 0 };
+  // Application state
+  let state = {
+    modeKey: null,
+    data: {},
+    week: null,
+    lesson: null,
+    list: [],
+    idx: 0,
+    score: 0,
+    answered: false,
+    token: 0
+  };
 
+  /**
+   * Safely escapes HTML special characters so AutoCAD syntax like <TOL>, <Enter>,
+   * or @10<45 renders verbatim instead of being parsed as HTML tags.
+   */
   function esc(str) {
-    return String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
   }
 
+  /** Switches active view section and toggles the top header bar. */
   function showView(name, showHeader = false) {
     Object.entries(views).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
     els.header.classList.toggle("hidden", !showHeader);
   }
 
+  /** Normalizes question objects across Midterms and Finals schemas. */
   function normalizeQuestion(raw) {
     const opts = Array.isArray(raw.o) ? raw.o : (Array.isArray(raw.options) ? raw.options : []);
-    const ans = typeof raw.a === "number" ? raw.a : (typeof raw.correctAnswerIndex === "number" ? raw.correctAnswerIndex : (typeof raw.answer === "number" ? raw.answer : 0));
+    const ans = typeof raw.a === "number"
+      ? raw.a
+      : (typeof raw.correctAnswerIndex === "number" ? raw.correctAnswerIndex : 0);
+
     return {
-      qE: raw.qE ?? raw.question ?? raw.q ?? "",
-      qK: raw.qK ?? raw.questionKo ?? raw.question_ko ?? "",
-      o:  opts,
-      a:  ans,
-      eE: raw.eE ?? raw.explanation ?? raw.e ?? "",
-      eK: raw.eK ?? raw.explanationKo ?? raw.explanation_ko ?? "",
+      qE:   raw.qE ?? raw.question ?? raw.q ?? "",
+      qK:   raw.qK ?? raw.questionKo ?? raw.question_ko ?? "",
+      o:    opts,
+      a:    ans,
+      eE:   raw.eE ?? raw.explanation ?? raw.e ?? "",
+      eK:   raw.eK ?? raw.explanationKo ?? raw.explanation_ko ?? "",
       hook: raw.memoryHook ?? raw.memory_hook ?? ""
     };
   }
 
+  /**
+   * Unwraps root keys (e.g., "Auto CAD Practice" or "AutoCAD Finals")
+   * and produces a clean { [week]: { [lesson]: Question[] } } structure.
+   */
   function normalizeDataset(raw) {
     let src = raw;
-    // Unwrap single-key root wrapper (e.g., { "Auto CAD Practice": { "Week 1": ... } })
     while (src && typeof src === "object" && !Array.isArray(src)) {
       const keys = Object.keys(src);
       if (keys.length === 1 && src[keys[0]] && typeof src[keys[0]] === "object" && !Array.isArray(src[keys[0]])) {
@@ -356,13 +525,19 @@
     return out;
   }
 
+  /**
+   * Formats answer option text:
+   * - Splits trailing "(Korean)" onto a subtle subtitle line when Hangul is present.
+   * - Keeps AutoCAD shortcuts like "Trim (TR)" or "Offset (O)" intact on one bold line.
+   */
   function formatOptionHTML(opt) {
     if (opt && typeof opt === "object") {
       const en = opt.en ?? opt.e ?? "";
       const ko = opt.ko ?? opt.k ?? "";
-      return `<span class="block font-bold text-slate-900 text-sm sm:text-base">${esc(en)}</span>` +
+      return `<span class="block font-semibold text-slate-900 text-sm sm:text-base">${esc(en)}</span>` +
              (ko ? `<span class="block text-xs sm:text-sm text-slate-500 mt-0.5">${esc(ko)}</span>` : "");
     }
+
     const text = String(opt ?? "").trim();
     const match = text.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
     if (match) {
@@ -370,76 +545,121 @@
       const p2 = match[2].trim();
       const k1 = /[가-힣]/.test(p1);
       const k2 = /[가-힣]/.test(p2);
+
       if (k1 && !k2) {
-        return `<span class="block font-bold text-slate-900 text-sm sm:text-base">${esc(p2)}</span><span class="block text-xs sm:text-sm text-slate-500 mt-0.5">${esc(p1)}</span>`;
+        return `<span class="block font-semibold text-slate-900 text-sm sm:text-base">${esc(p2)}</span>` +
+               `<span class="block text-xs sm:text-sm text-slate-500 mt-0.5">${esc(p1)}</span>`;
       }
       if (k2 && !k1) {
-        return `<span class="block font-bold text-slate-900 text-sm sm:text-base">${esc(p1)}</span><span class="block text-xs sm:text-sm text-slate-500 mt-0.5">${esc(p2)}</span>`;
+        return `<span class="block font-semibold text-slate-900 text-sm sm:text-base">${esc(p1)}</span>` +
+               `<span class="block text-xs sm:text-sm text-slate-500 mt-0.5">${esc(p2)}</span>`;
       }
     }
-    return `<span class="block font-bold text-slate-900 text-sm sm:text-base">${esc(text)}</span>`;
+    return `<span class="block font-semibold text-slate-900 text-sm sm:text-base">${esc(text)}</span>`;
   }
 
+  /** Applies blue theme for Midterms or indigo theme for Finals. */
   function applyTheme() {
-    const isFinals = MODES[state.modeKey]?.isFinals;
+    const isFinals = Boolean(MODES[state.modeKey]?.isFinals);
+
+    els.headerIcon.className = `w-5 h-5 shrink-0 ${isFinals ? "text-indigo-600" : "text-blue-600"}`;
+    els.spinner.className = `loader mb-4${isFinals ? " finals-loader" : ""}`;
     els.modeBadge.textContent = MODES[state.modeKey]?.badge || "";
     els.modeBadge.className = isFinals
       ? "text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0 bg-indigo-50 text-indigo-700"
       : "text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0 bg-blue-50 text-blue-700";
+
+    els.weekCode.className = isFinals
+      ? "text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md shrink-0 bg-indigo-50 text-indigo-700"
+      : "text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md shrink-0 bg-blue-50 text-blue-700";
+
     els.qTitle.className = isFinals
       ? "font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full text-xs sm:text-sm"
       : "font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full text-xs sm:text-sm";
-    els.progBar.className = (isFinals ? "bg-indigo-600" : "bg-blue-600") + " h-2 rounded-full transition-all duration-300";
+
+    els.progBar.className = `${isFinals ? "bg-indigo-600" : "bg-blue-600"} h-2 rounded-full transition-all duration-300`;
+    els.resScoreW.className = `text-3xl sm:text-4xl font-extrabold ${isFinals ? "text-indigo-600" : "text-blue-600"}`;
+
     const btnColor = isFinals ? "bg-indigo-600 hover:bg-indigo-700" : "bg-blue-600 hover:bg-blue-700";
     els.nextBtn.className = `hidden w-full sm:w-auto ${btnColor} active:scale-[0.98] text-white font-semibold py-3 px-7 rounded-xl transition-transform shadow-sm text-sm sm:text-base`;
-    els.nextSec.className = `w-full sm:w-auto ${btnColor} text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm text-sm sm:text-base`;
+    els.nextSec.className = `w-full sm:w-auto ${btnColor} text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm text-sm sm:text-base transition-colors`;
   }
 
+  /** Fetches, validates, and loads the selected mode's JSON dataset. */
   async function loadMode(modeKey) {
     state.modeKey = modeKey;
     const reqToken = ++state.token;
     const cfg = MODES[modeKey];
+
     applyTheme();
-    els.loadTxt.textContent = `Loading ${cfg.label}...`;
+    els.loadTxt.textContent = `Fetching ${cfg.label} quiz data...`;
     showView("loading", false);
 
     try {
-      const res = await fetch(`${cfg.url}?t=${Date.now()}`);
-      if (reqToken !== state.token) return;
-      if (!res.ok) {
-        const hint = cfg.isFinals && res.status === 404
-          ? "Finals JSON not found yet (HTTP 404). Upload AutoCAD_Finals.json or update MODES.finals.url."
-          : `HTTP ${res.status} while loading ${cfg.label}.`;
-        throw new Error(hint);
+      const response = await fetch(`${cfg.url}?t=${Date.now()}`);
+      if (reqToken !== state.token) return; // Ignore stale responses
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} while loading ${cfg.label}. Please verify the GitHub raw JSON URL.`);
       }
-      const raw = await res.json();
+
+      const raw = await response.json();
       if (reqToken !== state.token) return;
 
       const parsed = normalizeDataset(raw);
       const weeks = Object.keys(parsed);
-      if (!weeks.length) throw new Error("JSON loaded, but no valid quiz questions were found.");
+      if (!weeks.length) {
+        throw new Error(`No valid quiz questions found in ${cfg.label} JSON.`);
+      }
 
       state.data = parsed;
       state.week = weeks[0];
       state.lesson = Object.keys(parsed[state.week])[0];
+
       renderNav();
       startSection();
     } catch (err) {
       if (reqToken !== state.token) return;
-      els.errMsg.textContent = err.message;
+      console.error("AutoCAD Quiz Engine fetch error:", err);
+      els.errMsg.textContent = err.message || "Unexpected error while loading quiz data.";
       showView("error", false);
     }
   }
 
+  /**
+   * Extracts a compact pill code (e.g., "W9"), badge ("Week 9"), and clean topic
+   * title from full week keys like "Week 9: CAD Basics & Core Modifiers".
+   */
+  function parseWeekLabel(wk, index) {
+    const numMatch = wk.match(/week\s*(\d+)/i);
+    const short = numMatch ? `W${numMatch[1]}` : (wk.length <= 6 ? wk : `S${index + 1}`);
+    const colonIdx = wk.indexOf(":");
+    if (colonIdx !== -1) {
+      return {
+        short,
+        badge: wk.slice(0, colonIdx).trim(),
+        topic: wk.slice(colonIdx + 1).trim()
+      };
+    }
+    return { short, badge: short, topic: wk };
+  }
+
+  /** Renders compact W1/W2/W3 week pills, updates the active week banner, and renders lesson tabs. */
   function renderNav() {
-    const isFinals = MODES[state.modeKey]?.isFinals;
+    const isFinals = Boolean(MODES[state.modeKey]?.isFinals);
     const themeCls = isFinals ? " finals-theme" : "";
+    const weeks = Object.keys(state.data);
 
     els.weekNav.innerHTML = "";
-    Object.keys(state.data).forEach((wk) => {
+    weeks.forEach((wk, i) => {
+      const info = parseWeekLabel(wk, i);
       const btn = document.createElement("button");
-      btn.textContent = wk;
-      btn.className = `nav-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full${wk === state.week ? " active" + themeCls : ""}`;
+      btn.textContent = info.short;
+      btn.title = wk;
+      btn.setAttribute("aria-label", wk);
+
+      const isActive = wk === state.week;
+      btn.className = `nav-btn min-w-[2.5rem] text-center whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg${isActive ? " active" + themeCls : ""}`;
       btn.onclick = () => {
         state.week = wk;
         state.lesson = Object.keys(state.data[wk])[0];
@@ -447,41 +667,61 @@
         startSection();
       };
       els.weekNav.appendChild(btn);
+
+      if (isActive) {
+        els.weekCode.textContent = info.badge;
+        els.weekTitle.textContent = info.topic;
+      }
     });
 
     const lessons = Object.keys(state.data[state.week] || {});
     els.lessonNav.innerHTML = "";
     els.lessonNav.classList.toggle("hidden", lessons.length <= 1);
+
     if (lessons.length > 1) {
       lessons.forEach((ls) => {
         const btn = document.createElement("button");
         btn.textContent = ls;
-        btn.className = `lesson-btn whitespace-nowrap px-1 py-2 text-xs sm:text-sm${ls === state.lesson ? " active" + themeCls : ""}`;
+        const isActive = ls === state.lesson;
+        btn.className = `lesson-btn whitespace-nowrap px-1 py-2 text-xs sm:text-sm${isActive ? " active" + themeCls : ""}`;
         btn.onclick = () => {
           state.lesson = ls;
           renderNav();
           startSection();
         };
         els.lessonNav.appendChild(btn);
+        if (isActive) {
+          requestAnimationFrame(() => btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+        }
       });
     }
   }
 
+  /** Resets score and starts the active week/lesson section. */
   function startSection() {
-    state.list = state.data[state.week][state.lesson] || [];
+    state.list = state.data[state.week]?.[state.lesson] || [];
     state.idx = 0;
     state.score = 0;
-    const lessonKeys = Object.keys(state.data[state.week]);
-    els.qTitle.textContent = lessonKeys.length > 1 ? `${state.week} - ${state.lesson}` : state.week;
+
+    const weeks = Object.keys(state.data);
+    const wkInfo = parseWeekLabel(state.week, Math.max(0, weeks.indexOf(state.week)));
+    const lessonKeys = Object.keys(state.data[state.week] || {});
+    els.qTitle.textContent = lessonKeys.length > 1 ? `${wkInfo.short} · ${state.lesson}` : wkInfo.topic;
     els.qTot.textContent = state.list.length;
+
     showView("quiz", true);
     renderQuestion();
   }
 
+  /** Renders the current question, progress bar, and interactive options. */
   function renderQuestion() {
     state.answered = false;
     const q = state.list[state.idx];
+    if (!q) return;
+
     const total = state.list.length || 1;
+    const isFinals = Boolean(MODES[state.modeKey]?.isFinals);
+
     els.qCur.textContent = state.idx + 1;
     els.progBar.style.width = `${Math.round(((state.idx + 1) / total) * 100)}%`;
 
@@ -492,9 +732,11 @@
     els.opts.innerHTML = "";
     q.o.forEach((opt, i) => {
       const btn = document.createElement("button");
-      btn.className = "option-btn w-full text-left p-3 sm:p-4 rounded-xl shadow-sm flex items-start gap-2.5 sm:gap-3 active:scale-[0.99]";
+      btn.className = `option-btn${isFinals ? " finals-opt" : ""} w-full text-left p-3 sm:p-4 rounded-xl shadow-sm flex items-start gap-2.5 sm:gap-3 active:scale-[0.99]`;
       const letter = String.fromCharCode(65 + i);
-      btn.innerHTML = `<span class="opt-letter flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center border border-slate-200 text-xs sm:text-sm">${letter}</span><div class="flex-grow pt-0.5">${formatOptionHTML(opt)}</div>`;
+      btn.innerHTML =
+        `<span class="opt-letter flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center border border-slate-200 text-xs sm:text-sm">${letter}</span>` +
+        `<div class="flex-grow pt-0.5">${formatOptionHTML(opt)}</div>`;
       btn.onclick = () => handleAnswer(i);
       els.opts.appendChild(btn);
     });
@@ -503,12 +745,14 @@
     els.nextBtn.classList.add("hidden");
   }
 
-  function handleAnswer(selected) {
+  /** Evaluates the selected answer, highlights choices, and reveals explanations. */
+  function handleAnswer(selectedIndex) {
     if (state.answered) return;
     state.answered = true;
+
     const q = state.list[state.idx];
-    const ok = selected === q.a;
-    if (ok) state.score++;
+    const isCorrect = selectedIndex === q.a;
+    if (isCorrect) state.score++;
 
     els.opts.querySelectorAll("button").forEach((btn, i) => {
       btn.disabled = true;
@@ -516,7 +760,7 @@
       if (i === q.a) {
         btn.classList.add("correct-reveal");
         badge.className = "opt-letter flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-green-500 text-white font-bold flex items-center justify-center text-xs sm:text-sm";
-      } else if (i === selected && !ok) {
+      } else if (i === selectedIndex && !isCorrect) {
         btn.classList.add("selected-wrong");
         badge.className = "opt-letter flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-500 text-white font-bold flex items-center justify-center text-xs sm:text-sm";
       } else {
@@ -524,28 +768,43 @@
       }
     });
 
-    els.fbIcon.innerHTML = ok ? ICON_OK : ICON_NO;
-    els.fbTitle.textContent = ok ? "Correct!" : "Incorrect";
-    els.fbTitle.className = `font-bold mb-1 text-sm sm:text-base ${ok ? "text-green-700" : "text-red-700"}`;
-    els.fbBox.className = `fade-in rounded-xl p-4 sm:p-5 mb-6 border ${ok ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`;
+    els.fbIcon.innerHTML = isCorrect ? ICON_OK : ICON_NO;
+    els.fbTitle.textContent = isCorrect ? "Correct!" : "Incorrect";
+    els.fbTitle.className = `font-bold mb-1 text-sm sm:text-base ${isCorrect ? "text-green-700" : "text-red-700"}`;
+    els.fbBox.className = `fade-in rounded-xl p-4 sm:p-5 mb-6 border ${isCorrect ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`;
 
     els.fbEn.textContent = q.eE;
     els.fbEn.classList.toggle("hidden", !q.eE);
+
     els.fbKo.textContent = q.eK;
     els.fbKo.classList.toggle("hidden", !q.eK);
-    els.fbHook.textContent = q.hook ? `Memory Hook: ${q.hook}` : "";
-    els.fbHook.classList.toggle("hidden", !q.hook);
+
+    if (q.hook) {
+      els.fbHookTxt.textContent = `Memory Hook: ${q.hook}`;
+      els.fbHook.classList.remove("hidden");
+    } else {
+      els.fbHook.classList.add("hidden");
+    }
 
     els.fbBox.classList.remove("hidden");
     els.nextBtn.textContent = state.idx === state.list.length - 1 ? "View Results" : "Next Question";
     els.nextBtn.classList.remove("hidden");
   }
 
+  /** Displays section score summary and sets up the next lesson/week progression button. */
   function showResults() {
     showView("results", true);
-    els.resTitle.textContent = els.qTitle.textContent;
+    const total = state.list.length || 1;
+    const pct = Math.round((state.score / total) * 100);
+    const lessonKeys = Object.keys(state.data[state.week] || {});
+
+    els.resTitle.textContent = lessonKeys.length > 1 ? `${state.week} · ${state.lesson}` : state.week;
     els.resScore.textContent = state.score;
     els.resTot.textContent = state.list.length;
+    els.resRemark.textContent =
+      pct === 100 ? "Perfect score — exam ready!" :
+      pct >= 75   ? "Great job! Review any missed explanations and keep going." :
+                    "Good practice run — try again to lock in the key commands.";
 
     const weeks = Object.keys(state.data);
     const lessons = Object.keys(state.data[state.week]);
@@ -554,43 +813,75 @@
 
     if (nextL < lessons.length) {
       els.nextSec.textContent = "Next Lesson";
-      els.nextSec.onclick = () => { state.lesson = lessons[nextL]; renderNav(); startSection(); };
-      els.nextSec.classList.remove("hidden");
+      els.nextSec.onclick = () => {
+        state.lesson = lessons[nextL];
+        renderNav();
+        startSection();
+      };
     } else if (nextW < weeks.length) {
       els.nextSec.textContent = "Next Week";
-      els.nextSec.onclick = () => { state.week = weeks[nextW]; state.lesson = Object.keys(state.data[state.week])[0]; renderNav(); startSection(); };
-      els.nextSec.classList.remove("hidden");
+      els.nextSec.onclick = () => {
+        state.week = weeks[nextW];
+        state.lesson = Object.keys(state.data[state.week])[0];
+        renderNav();
+        startSection();
+      };
     } else {
-      els.nextSec.textContent = "Back to Modes";
+      els.nextSec.textContent = "Switch Exam Mode";
       els.nextSec.onclick = goHome;
-      els.nextSec.classList.remove("hidden");
     }
+    els.nextSec.classList.remove("hidden");
   }
 
+  /** Returns cleanly to the Midterms / Finals mode selector. */
   function goHome() {
     state.token++;
     showView("landing", false);
   }
 
+  /** Advances to the next question or results screen. */
+  function goNext() {
+    if (state.idx < state.list.length - 1) {
+      state.idx++;
+      renderQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  /** Initializes button listeners and keyboard shortcuts (1-4 / A-D / Enter). */
   function init() {
     root.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.onclick = () => loadMode(btn.getAttribute("data-mode"));
     });
+
     $("#home-btn").onclick = goHome;
     $("#error-home-btn").onclick = goHome;
     $("#retry-btn").onclick = () => state.modeKey && loadMode(state.modeKey);
     $("#restart-btn").onclick = startSection;
-    els.nextBtn.onclick = () => {
-      if (state.idx < state.list.length - 1) {
-        state.idx++;
-        renderQuestion();
-      } else {
-        showResults();
+    els.nextBtn.onclick = goNext;
+
+    // Optional desktop keyboard shortcuts while Quiz View is active
+    document.addEventListener("keydown", (e) => {
+      if (views.quiz.classList.contains("hidden")) return;
+      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+      if (!state.answered) {
+        const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined && idx < (state.list[state.idx]?.o?.length || 0)) {
+          handleAnswer(idx);
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        goNext();
       }
-    };
+    });
+
     showView("landing", false);
   }
 
+  // Safe init whether script runs before or after DOMContentLoaded (GoDaddy embed friendly)
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
